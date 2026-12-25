@@ -10,34 +10,34 @@ const ORDER = ['green','yellow','red'];
 const LABEL = { red:'Red', yellow:'Yellow', green:'Green' };
 const MSG = {
   green: [
-    'Way to go, my friend. Home food and a workout \u2014 that is a complete day.',
-    'Both boxes ticked. Days like this are what the whole thing is built on.',
-    'Strong day, my friend. Your future self just said thank you.',
-    'You cooked and you trained. That is showing up for yourself.',
-    'Green again. You are not lucky, my friend, you are consistent.',
-    'Full marks today. Rest well, you have earned every bit of it.',
-    'Quietly, days like this are how everything changes.',
-    'Proud of you, my friend. Same again tomorrow?'
+    "Way to go, my friend. Home food and a workout \u2014 that is a complete day.\u00a0\ud83d\udcaa",
+    "Both boxes ticked. Days like this are what the whole thing is built on.\u00a0\u2705",
+    "Strong day, my friend. Your future self just said thank you.\u00a0\ud83d\ude4f",
+    "You cooked and you trained. That is showing up for yourself.\u00a0\ud83d\udd25",
+    "Green again. You are not lucky, my friend, you are consistent.\u00a0\ud83c\udf31",
+    "Full marks today. Rest well, you have earned every bit of it.\u00a0\u2b50",
+    "Quietly, days like this are how everything changes.\u00a0\ud83c\udf04",
+    "Proud of you, my friend. Same again tomorrow?\u00a0\ud83c\udf89"
   ],
   yellow: [
-    'Ate well at home, my friend. That is a solid foundation.',
-    'No workout today, and that is alright \u2014 you still fed yourself right.',
-    'Half the battle won. Tomorrow the shoes go on.',
-    'Home food is a real win, my friend. Do not sell it short.',
-    'A steady day. Not every day has to be a big one.',
-    'You stayed in control of your plate, and that counts for a lot.',
-    'Good, honest day. Rest up and go again tomorrow.',
-    'Yellow still moves you forward, my friend. Forward is forward.'
+    "Ate well at home, my friend. That is a solid foundation.\u00a0\ud83c\udf72",
+    "No workout today, and that is alright \u2014 you still fed yourself right.\u00a0\ud83d\udc4d",
+    "Half the battle won. Tomorrow the shoes go on.\u00a0\ud83d\udc5f",
+    "Home food is a real win, my friend. Do not sell it short.\u00a0\ud83c\udfe0",
+    "A steady day. Not every day has to be a big one.\u00a0\ud83d\ude0c",
+    "You stayed in control of your plate, and that counts for a lot.\u00a0\ud83e\udd57",
+    "Good, honest day. Rest up and go again tomorrow.\u00a0\ud83c\udf19",
+    "Yellow still moves you forward, my friend. Forward is forward.\u00a0\ud83d\udeb6"
   ],
   red: [
-    'Do not worry, my friend. You work hard \u2014 you were allowed to enjoy today.',
-    'One meal out undoes nothing. You are still very much on track.',
-    'It happened, and it is fine. Tomorrow\u2019s plate is a fresh one.',
-    'Be kind to yourself, my friend. Progress was never a straight line.',
-    'You logged it honestly, and that is the hard part. Onwards.',
-    'Food is joy too, my friend. Tomorrow we get back to it.',
-    'No guilt here. One day does not define the month.',
-    'You deserved a good day. Rest, reset, and go again.'
+    "Do not worry, my friend. You work hard \u2014 you were allowed to enjoy today.\u00a0\ud83e\udd17",
+    "One meal out undoes nothing. You are still very much on track.\u00a0\ud83e\udded",
+    "It happened, and it is fine. Tomorrow\u2019s plate is a fresh one.\u00a0\ud83c\udf05",
+    "Be kind to yourself, my friend. Progress was never a straight line.\u00a0\ud83d\udc9b",
+    "You logged it honestly, and that is the hard part. Onwards.\u00a0\ud83d\udc4a",
+    "Food is joy too, my friend. Tomorrow we get back to it.\u00a0\ud83c\udf55",
+    "No guilt here. One day does not define the month.\u00a0\ud83e\udef6",
+    "You deserved a good day. Rest, reset, and go again.\u00a0\ud83d\udd04"
   ]
 };
 
