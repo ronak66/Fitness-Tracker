@@ -163,36 +163,21 @@ function renderStats() {
 
 function renderHeat() {
   $('#heatYearLabel').textContent = heatYear;
-  const heat = $('#heat');
-  const jan1 = new Date(heatYear, 0, 1);
-  const lead = jan1.getDay();
-  const dec31 = new Date(heatYear, 11, 31);
-  const nDays = Math.round((dec31 - jan1) / 86400000) + 1;
   const tk = todayKey();
-
   let html = '';
-  for (let i = 0; i < lead; i++) html += '<span class="hc void"></span>';
-  for (let i = 0; i < nDays; i++) {
-    const d = new Date(heatYear, 0, 1 + i);
-    const k = keyOf(d);
-    html += `<span class="hc ${CLS[days[k]] || ''}" title="${k}${days[k] ? ' · ' + LABEL[days[k]] : ''}"></span>`;
-  }
-  heat.innerHTML = html;
 
-  // month labels, positioned over the column each month starts in
-  const months = $('#heatMonths');
-  months.innerHTML = MON_S.map((m, i) => {
-    const off = Math.round((new Date(heatYear, i, 1) - jan1) / 86400000);
-    const col = Math.floor((off + lead) / 7);
-    return `<span style="left:${col * 14}px">${m}</span>`;
-  }).join('');
-  months.style.minWidth = Math.ceil((nDays + lead) / 7) * 14 + 'px';
-
-  if (heatYear === new Date().getFullYear()) {
-    const off = Math.round((parseKey(tk) - jan1) / 86400000);
-    const x = Math.floor((off + lead) / 7) * 14;
-    $('.heat-wrap').scrollLeft = Math.max(0, x - 120);
+  for (let m = 0; m < 12; m++) {
+    const len = new Date(heatYear, m + 1, 0).getDate();
+    let cells = '';
+    for (let d = 1; d <= 31; d++) {
+      if (d > len) { cells += '<span class="hc void"></span>'; continue; }
+      const k = `${heatYear}-${pad(m + 1)}-${pad(d)}`;
+      const cls = ['hc', CLS[days[k]] || '', k === tk ? 'is-today' : ''].filter(Boolean).join(' ');
+      cells += `<span class="${cls}" title="${k}${days[k] ? ' · ' + LABEL[days[k]] : ''}"></span>`;
+    }
+    html += `<div class="heat-row"><b>${MON_S[m]}</b>${cells}</div>`;
   }
+  $('#heat').innerHTML = html;
 }
 
 function renderAll() {
@@ -409,8 +394,6 @@ function bind() {
 /* ───────── boot ───────── */
 
 days = load();
-// put the month labels inside the scrolling heatmap container
-$('.heat-wrap').appendChild($('#heatMonths'));
 bind();
 setView('today');
 renderAll();
