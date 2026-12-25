@@ -65,9 +65,17 @@
         </button>
       </div>
 
-      <button class="link-btn hidden" id="btnClearToday">Clear today's rating</button>
+      <button class="ghost-btn hidden" id="btnClearToday">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="m15 9-6 6m0-6 6 6"/><circle cx="12" cy="12" r="9"/></svg>
+        Clear today's rating
+      </button>
 
       <div class="mini-week" id="miniWeek" aria-label="Last 7 days"></div>
+
+      <p class="water-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8s6.4 6.9 6.4 11.2A6.4 6.4 0 0 1 5.6 14C5.6 9.7 12 2.8 12 2.8Z"/></svg>
+        Remember to drink lots of water
+      </p>
     </section>
 
     <!-- ───────── CALENDAR ───────── -->
@@ -156,7 +164,10 @@
     <button class="choice" data-rating="yellow"><span class="swatch s-yellow"></span><span class="choice-text"><span class="choice-title">Yellow</span><span class="choice-sub">Home food, no workout</span></span><span class="check" aria-hidden="true">✓</span></button>
     <button class="choice" data-rating="red"><span class="swatch s-red"></span><span class="choice-text"><span class="choice-title">Red</span><span class="choice-sub">Ate outside / junk food</span></span><span class="check" aria-hidden="true">✓</span></button>
   </div>
-  <button class="link-btn" id="sheetClear">Clear</button>
+  <button class="ghost-btn" id="sheetClear">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="m15 9-6 6m0-6 6 6"/><circle cx="12" cy="12" r="9"/></svg>
+    Clear this day
+  </button>
 </div>
 
 <!-- ───────── SETTINGS SHEET ───────── -->
