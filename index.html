@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Fitness">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -154,6 +154,8 @@
 </div>
 
 <!-- ───────── DAY SHEET ───────── -->
+<div id="safeProbe" aria-hidden="true"></div>
+
 <div class="scrim" id="scrim" hidden></div>
 
 <div class="sheet" id="daySheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
@@ -189,6 +191,7 @@
     </button>
   </div>
   <p class="set-foot" id="setFoot">—</p>
+  <pre class="diag" id="diag"></pre>
   <input type="file" id="fileInput" accept="application/json,.json" hidden>
 </div>
 

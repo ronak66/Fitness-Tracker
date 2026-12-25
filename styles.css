@@ -281,6 +281,19 @@ main{
 .set-row.danger .set-sub{color:var(--text-dim)}
 .set-foot{margin-top:18px;text-align:center;font-size:12px;color:var(--text-faint);line-height:1.5}
 
+#safeProbe{
+  position:fixed;left:0;top:0;width:0;height:0;
+  visibility:hidden;pointer-events:none;
+  padding-top:env(safe-area-inset-top, 0px);
+  padding-bottom:env(safe-area-inset-bottom, 0px);
+}
+.diag{
+  margin:14px 0 0;padding:11px 12px;
+  background:var(--surface-2);border-radius:10px;
+  font:500 11px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;
+  color:var(--text-dim);white-space:pre-wrap;text-align:left;
+}
+
 /* ───────── toast ───────── */
 .toast{
   position:fixed;z-index:60;left:50%;transform:translateX(-50%);
