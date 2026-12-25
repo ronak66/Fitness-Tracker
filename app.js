@@ -121,7 +121,9 @@ function renderToday() {
     $('#savedTitle').textContent = `Today was ${LABEL[saved]}`;
     $('#savedMsg').textContent = pickMsg(k, saved);
   } else {
-    $('#todayPrompt').textContent = saved ? 'Change how today went' : 'How was today?';
+    $('#todayPrompt').textContent = saved
+      ? 'Change how today went'
+      : 'How was today? Please be honest\u00a0\ud83e\udd7a';
     $$('#todayChoices .choice').forEach(b => b.classList.toggle('is-on', b.dataset.rating === pending));
 
     const btn = $('#btnSave');
