@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>Fitness Tracker</title>
+<meta name="description" content="A minimalist red / yellow / green daily habit calendar.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fitness">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <h1 id="topTitle">Today</h1>
+    <button class="icon-btn" id="btnSettings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M19.5 13.4a7.6 7.6 0 0 0 0-2.8l1.9-1.4-1.9-3.3-2.2.9a7.6 7.6 0 0 0-2.4-1.4L14.6 3h-3.8l-.3 2.4a7.6 7.6 0 0 0-2.4 1.4l-2.2-.9-1.9 3.3 1.9 1.4a7.6 7.6 0 0 0 0 2.8l-1.9 1.4 1.9 3.3 2.2-.9a7.6 7.6 0 0 0 2.4 1.4l.3 2.4h3.8l.3-2.4a7.6 7.6 0 0 0 2.4-1.4l2.2.9 1.9-3.3-1.9-1.4Z"/></svg>
+    </button>
+  </header>
+
+  <main id="main">
+
+    <!-- ───────── TODAY ───────── -->
+    <section class="view is-active" id="view-today">
+      <div class="today-head">
+        <p class="today-dow" id="todayDow">—</p>
+        <p class="today-date" id="todayDate">—</p>
+      </div>
+
+      <p class="prompt" id="todayPrompt">How was today?</p>
+
+      <div class="choices" id="todayChoices">
+        <button class="choice" data-rating="green">
+          <span class="swatch s-green"></span>
+          <span class="choice-text">
+            <span class="choice-title">Green</span>
+            <span class="choice-sub">Home food + workout</span>
+          </span>
+          <span class="check" aria-hidden="true">✓</span>
+        </button>
+        <button class="choice" data-rating="yellow">
+          <span class="swatch s-yellow"></span>
+          <span class="choice-text">
+            <span class="choice-title">Yellow</span>
+            <span class="choice-sub">Home food, no workout</span>
+          </span>
+          <span class="check" aria-hidden="true">✓</span>
+        </button>
+        <button class="choice" data-rating="red">
+          <span class="swatch s-red"></span>
+          <span class="choice-text">
+            <span class="choice-title">Red</span>
+            <span class="choice-sub">Ate outside / junk food</span>
+          </span>
+          <span class="check" aria-hidden="true">✓</span>
+        </button>
+      </div>
+
+      <button class="link-btn hidden" id="btnClearToday">Clear today's rating</button>
+
+      <div class="mini-week" id="miniWeek" aria-label="Last 7 days"></div>
+    </section>
+
+    <!-- ───────── CALENDAR ───────── -->
+    <section class="view" id="view-calendar">
+      <div class="month-nav">
+        <button class="icon-btn" id="prevMonth" aria-label="Previous month">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="month-label" id="monthLabel">—</button>
+        <button class="icon-btn" id="nextMonth" aria-label="Next month">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div class="dow-row" id="dowRow"></div>
+      <div class="grid" id="calGrid"></div>
+
+      <div class="month-summary" id="monthSummary"></div>
+      <p class="hint">Tap any day to set or change its colour.</p>
+    </section>
+
+    <!-- ───────── STATS ───────── -->
+    <section class="view" id="view-stats">
+      <div class="stat-row">
+        <div class="stat-card">
+          <p class="stat-num" id="statGreenStreak">0</p>
+          <p class="stat-label">Green streak</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-num" id="statCleanStreak">0</p>
+          <p class="stat-label">No-red streak</p>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-card">
+          <p class="stat-num" id="statBestGreen">0</p>
+          <p class="stat-label">Best green run</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-num" id="statLogged">0</p>
+          <p class="stat-label">Days logged</p>
+        </div>
+      </div>
+
+      <h2 class="section-h">All time</h2>
+      <div class="bar" id="allTimeBar"></div>
+      <div class="legend" id="allTimeLegend"></div>
+
+      <h2 class="section-h">
+        <span id="heatYearLabel">Year</span>
+        <span class="year-nav">
+          <button class="icon-btn sm" id="prevYear" aria-label="Previous year"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="icon-btn sm" id="nextYear" aria-label="Next year"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </span>
+      </h2>
+      <div class="heat-wrap"><div class="heat" id="heat"></div></div>
+      <div class="heat-months" id="heatMonths"></div>
+    </section>
+
+  </main>
+
+  <nav class="tabbar" id="tabbar">
+    <button class="tab is-active" data-view="today">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.5v5l3 1.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <span>Today</span>
+    </button>
+    <button class="tab" data-view="calendar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M3.5 10h17M8 3.5V6m8-2.5V6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <span>Calendar</span>
+    </button>
+    <button class="tab" data-view="stats">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19.5V12m7 7.5V5m7 14.5v-5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+      <span>Stats</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ───────── DAY SHEET ───────── -->
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="sheet" id="daySheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-grab"></div>
+  <p class="sheet-title" id="sheetTitle">—</p>
+  <div class="choices" id="sheetChoices">
+    <button class="choice" data-rating="green"><span class="swatch s-green"></span><span class="choice-text"><span class="choice-title">Green</span><span class="choice-sub">Home food + workout</span></span><span class="check" aria-hidden="true">✓</span></button>
+    <button class="choice" data-rating="yellow"><span class="swatch s-yellow"></span><span class="choice-text"><span class="choice-title">Yellow</span><span class="choice-sub">Home food, no workout</span></span><span class="check" aria-hidden="true">✓</span></button>
+    <button class="choice" data-rating="red"><span class="swatch s-red"></span><span class="choice-text"><span class="choice-title">Red</span><span class="choice-sub">Ate outside / junk food</span></span><span class="check" aria-hidden="true">✓</span></button>
+  </div>
+  <button class="link-btn" id="sheetClear">Clear</button>
+</div>
+
+<!-- ───────── SETTINGS SHEET ───────── -->
+<div class="sheet" id="settingsSheet" role="dialog" aria-modal="true" aria-labelledby="setTitle" hidden>
+  <div class="sheet-grab"></div>
+  <p class="sheet-title" id="setTitle">Settings</p>
+  <div class="set-list">
+    <button class="set-row" id="btnExport">
+      <span>Export backup</span>
+      <span class="set-sub">Download all your days as a JSON file</span>
+    </button>
+    <button class="set-row" id="btnImport">
+      <span>Import backup</span>
+      <span class="set-sub">Restore from a previously exported file</span>
+    </button>
+    <button class="set-row danger" id="btnReset">
+      <span>Erase all data</span>
+      <span class="set-sub">Deletes every rating on this device</span>
+    </button>
+  </div>
+  <p class="set-foot" id="setFoot">—</p>
+  <input type="file" id="fileInput" accept="application/json,.json" hidden>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
