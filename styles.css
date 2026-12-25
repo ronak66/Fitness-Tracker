@@ -150,7 +150,7 @@ main{
 .save-btn.clear{background:none;color:var(--red);box-shadow:none;border:1px solid var(--border)}
 
 .saved-card{
-  margin-top:20px;padding:28px 22px;
+  margin-top:20px;padding:24px 20px;
   background:var(--surface);
   border:1px solid var(--border);
   border-radius:20px;
@@ -165,15 +165,23 @@ main{
 
 .saved-icon{
   display:grid;place-items:center;
-  width:52px;height:52px;border-radius:50%;
-  margin:0 auto 16px;
+  width:46px;height:46px;border-radius:50%;
+  margin:0 auto 14px;
   background:rgba(255,255,255,.2);
 }
 .saved-card.c-yellow .saved-icon{background:rgba(0,0,0,.13)}
-.saved-title{font-size:21px;font-weight:700;letter-spacing:-.02em}
-.saved-msg{margin-top:10px;font-size:14.5px;line-height:1.55;color:var(--text-dim)}
-.saved-card.c-red .saved-msg,.saved-card.c-green .saved-msg{color:rgba(255,255,255,.85)}
-.saved-card.c-yellow .saved-msg{color:rgba(0,0,0,.66)}
+.saved-title{
+  font-size:12.5px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;opacity:.8;
+}
+.saved-msg{
+  margin-top:14px;padding:16px 17px;
+  background:rgba(0,0,0,.14);
+  border-radius:15px;
+  font-size:17px;font-weight:550;line-height:1.5;letter-spacing:-.012em;
+  color:#fff;
+}
+.saved-card.c-yellow .saved-msg{color:var(--on-yellow)}
 
 .ghost-btn{
   display:flex;align-items:center;justify-content:center;gap:9px;
