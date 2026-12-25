@@ -117,7 +117,7 @@ function renderToday() {
   $('#savedState').classList.toggle('hidden', !showSaved);
 
   if (showSaved) {
-    $('#savedDot').className = 'saved-dot s-' + saved;
+    $('#savedCard').className = 'saved-card c-' + saved;
     $('#savedTitle').textContent = `Today was ${LABEL[saved]}`;
     $('#savedMsg').textContent = pickMsg(k, saved);
   } else {

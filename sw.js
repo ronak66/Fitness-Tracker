@@ -1,5 +1,5 @@
 /* Offline shell cache. Bump VERSION on every deploy. */
-const VERSION = 'ft-v8';
+const VERSION = 'ft-v9';
 const ASSETS = [
   './',
   './index.html',

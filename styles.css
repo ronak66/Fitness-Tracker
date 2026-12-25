@@ -14,6 +14,10 @@
   --shadow:0 8px 30px rgba(0,0,0,.09);
   --shadow-sm:0 2px 8px rgba(0,0,0,.07);
   --blue:#3f8ae0;
+  --card-red:#c42b30;
+  --card-yellow:#edab20;
+  --card-green:#17794c;
+  --on-yellow:#3a2b02;
   --tab-h:56px;
   --r:16px;
 }
@@ -33,6 +37,10 @@
     --shadow:0 8px 30px rgba(0,0,0,.5);
   --shadow-sm:0 2px 8px rgba(0,0,0,.35);
   --blue:#5aa9f5;
+  --card-red:#c93f44;
+  --card-yellow:#e0a71d;
+  --card-green:#17804f;
+  --on-yellow:#2a1f02;
   }
 }
 
@@ -149,13 +157,23 @@ main{
   box-shadow:var(--shadow-sm);
   text-align:center;
 }
-.saved-dot{
-  display:block;width:52px;height:52px;border-radius:50%;
+.saved-card.c-red{background:var(--card-red)}
+.saved-card.c-yellow{background:var(--card-yellow)}
+.saved-card.c-green{background:var(--card-green)}
+.saved-card.c-red,.saved-card.c-green{border-color:transparent;color:#fff}
+.saved-card.c-yellow{border-color:transparent;color:var(--on-yellow)}
+
+.saved-icon{
+  display:grid;place-items:center;
+  width:52px;height:52px;border-radius:50%;
   margin:0 auto 16px;
-  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);
+  background:rgba(255,255,255,.2);
 }
+.saved-card.c-yellow .saved-icon{background:rgba(0,0,0,.13)}
 .saved-title{font-size:21px;font-weight:700;letter-spacing:-.02em}
 .saved-msg{margin-top:10px;font-size:14.5px;line-height:1.55;color:var(--text-dim)}
+.saved-card.c-red .saved-msg,.saved-card.c-green .saved-msg{color:rgba(255,255,255,.85)}
+.saved-card.c-yellow .saved-msg{color:rgba(0,0,0,.66)}
 
 .ghost-btn{
   display:flex;align-items:center;justify-content:center;gap:9px;
