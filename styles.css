@@ -128,6 +128,35 @@ main{
 .choice[data-rating=yellow].is-on{--sel:var(--yellow)}
 .choice[data-rating=green].is-on{--sel:var(--green)}
 
+.save-btn{
+  display:block;width:100%;margin-top:14px;padding:16px;
+  background:var(--sel,var(--text));
+  color:var(--bg);
+  border-radius:var(--r);
+  font-size:16.5px;font-weight:650;letter-spacing:-.01em;
+  box-shadow:var(--shadow-sm);
+  transition:transform .12s ease, background .22s ease, color .22s ease;
+}
+.save-btn:active{transform:scale(.98)}
+.save-btn:disabled{background:var(--surface-2);color:var(--text-faint);box-shadow:none}
+.save-btn.clear{background:none;color:var(--red);box-shadow:none;border:1px solid var(--border)}
+
+.saved-card{
+  margin-top:20px;padding:28px 22px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:20px;
+  box-shadow:var(--shadow-sm);
+  text-align:center;
+}
+.saved-dot{
+  display:block;width:52px;height:52px;border-radius:50%;
+  margin:0 auto 16px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);
+}
+.saved-title{font-size:21px;font-weight:700;letter-spacing:-.02em}
+.saved-msg{margin-top:10px;font-size:14.5px;line-height:1.55;color:var(--text-dim)}
+
 .ghost-btn{
   display:flex;align-items:center;justify-content:center;gap:9px;
   width:100%;margin-top:12px;padding:14px 16px;

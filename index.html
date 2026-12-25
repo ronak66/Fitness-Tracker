@@ -36,39 +36,50 @@
         <p class="today-date" id="todayDate">—</p>
       </div>
 
-      <p class="prompt" id="todayPrompt">How was today?</p>
+      <div id="pickState">
+        <p class="prompt" id="todayPrompt">How was today?</p>
 
-      <div class="choices" id="todayChoices">
-        <button class="choice" data-rating="green">
-          <span class="swatch s-green"></span>
-          <span class="choice-text">
-            <span class="choice-title">Green</span>
-            <span class="choice-sub">Home food + workout</span>
-          </span>
-          <span class="check" aria-hidden="true">✓</span>
-        </button>
-        <button class="choice" data-rating="yellow">
-          <span class="swatch s-yellow"></span>
-          <span class="choice-text">
-            <span class="choice-title">Yellow</span>
-            <span class="choice-sub">Home food, no workout</span>
-          </span>
-          <span class="check" aria-hidden="true">✓</span>
-        </button>
-        <button class="choice" data-rating="red">
-          <span class="swatch s-red"></span>
-          <span class="choice-text">
-            <span class="choice-title">Red</span>
-            <span class="choice-sub">Ate outside / junk food</span>
-          </span>
-          <span class="check" aria-hidden="true">✓</span>
-        </button>
+        <div class="choices" id="todayChoices">
+          <button class="choice" data-rating="green">
+            <span class="swatch s-green"></span>
+            <span class="choice-text">
+              <span class="choice-title">Green</span>
+              <span class="choice-sub">Home food + workout</span>
+            </span>
+            <span class="check" aria-hidden="true">✓</span>
+          </button>
+          <button class="choice" data-rating="yellow">
+            <span class="swatch s-yellow"></span>
+            <span class="choice-text">
+              <span class="choice-title">Yellow</span>
+              <span class="choice-sub">Home food, no workout</span>
+            </span>
+            <span class="check" aria-hidden="true">✓</span>
+          </button>
+          <button class="choice" data-rating="red">
+            <span class="swatch s-red"></span>
+            <span class="choice-text">
+              <span class="choice-title">Red</span>
+              <span class="choice-sub">Ate outside / junk food</span>
+            </span>
+            <span class="check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+
+        <button class="save-btn" id="btnSave" disabled>Save</button>
       </div>
 
-      <button class="ghost-btn hidden" id="btnClearToday">
-        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="m15 9-6 6m0-6 6 6"/><circle cx="12" cy="12" r="9"/></svg>
-        Clear today's rating
-      </button>
+      <div id="savedState" class="hidden">
+        <div class="saved-card">
+          <span class="saved-dot" id="savedDot"></span>
+          <p class="saved-title" id="savedTitle">—</p>
+          <p class="saved-msg" id="savedMsg">—</p>
+        </div>
+        <button class="ghost-btn" id="btnChange">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m14.5 6.5 3 3"/></svg>
+          Change today&rsquo;s rating
+        </button>
+      </div>
 
       <div class="mini-week" id="miniWeek" aria-label="Last 7 days"></div>
 

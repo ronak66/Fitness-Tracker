@@ -8,6 +8,39 @@ const KEY   = 'fitness-tracker.v1';
 const CLS   = { red:'r', yellow:'y', green:'g' };
 const ORDER = ['green','yellow','red'];
 const LABEL = { red:'Red', yellow:'Yellow', green:'Green' };
+const MSG = {
+  green: [
+    'Way to go, my friend. Home food and a workout \u2014 that is a complete day.',
+    'Both boxes ticked. Days like this are what the whole thing is built on.',
+    'Strong day, my friend. Your future self just said thank you.',
+    'You cooked and you trained. That is showing up for yourself.',
+    'Green again. You are not lucky, my friend, you are consistent.',
+    'Full marks today. Rest well, you have earned every bit of it.',
+    'Quietly, days like this are how everything changes.',
+    'Proud of you, my friend. Same again tomorrow?'
+  ],
+  yellow: [
+    'Ate well at home, my friend. That is a solid foundation.',
+    'No workout today, and that is alright \u2014 you still fed yourself right.',
+    'Half the battle won. Tomorrow the shoes go on.',
+    'Home food is a real win, my friend. Do not sell it short.',
+    'A steady day. Not every day has to be a big one.',
+    'You stayed in control of your plate, and that counts for a lot.',
+    'Good, honest day. Rest up and go again tomorrow.',
+    'Yellow still moves you forward, my friend. Forward is forward.'
+  ],
+  red: [
+    'Do not worry, my friend. You work hard \u2014 you were allowed to enjoy today.',
+    'One meal out undoes nothing. You are still very much on track.',
+    'It happened, and it is fine. Tomorrow\u2019s plate is a fresh one.',
+    'Be kind to yourself, my friend. Progress was never a straight line.',
+    'You logged it honestly, and that is the hard part. Onwards.',
+    'Food is joy too, my friend. Tomorrow we get back to it.',
+    'No guilt here. One day does not define the month.',
+    'You deserved a good day. Rest, reset, and go again.'
+  ]
+};
+
 const DOW   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const MON   = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const MON_S = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -59,18 +92,45 @@ let calYear  = new Date().getFullYear();
 let calMonth = new Date().getMonth();
 let heatYear = new Date().getFullYear();
 let sheetKey = null;
+let editing  = false;   // Today is in pick mode even though a rating exists
+let pending  = null;    // the unsaved selection
 
 /* ───────── rendering ───────── */
+
+/* Stable per day, so the message never reshuffles on re-render, and the
+   step of 7 over 8 entries means two days running never share one. */
+function pickMsg(k, r) {
+  const list = MSG[r];
+  const n = Math.floor(parseKey(k).getTime() / 86400000);
+  return list[(((n * 7) % list.length) + list.length) % list.length];
+}
 
 function renderToday() {
   const k = todayKey(), d = new Date();
   $('#todayDow').textContent  = d.toLocaleDateString(undefined, { weekday: 'long' });
   $('#todayDate').textContent = `${MON[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
 
-  const cur = days[k];
-  $('#todayPrompt').textContent = cur ? 'Today is logged.' : 'How was today?';
-  $$('#todayChoices .choice').forEach(b => b.classList.toggle('is-on', b.dataset.rating === cur));
-  $('#btnClearToday').classList.toggle('hidden', !cur);
+  const saved = days[k];
+  const showSaved = Boolean(saved) && !editing;
+
+  $('#pickState').classList.toggle('hidden', showSaved);
+  $('#savedState').classList.toggle('hidden', !showSaved);
+
+  if (showSaved) {
+    $('#savedDot').className = 'saved-dot s-' + saved;
+    $('#savedTitle').textContent = `Today was ${LABEL[saved]}`;
+    $('#savedMsg').textContent = pickMsg(k, saved);
+  } else {
+    $('#todayPrompt').textContent = saved ? 'Change how today went' : 'How was today?';
+    $$('#todayChoices .choice').forEach(b => b.classList.toggle('is-on', b.dataset.rating === pending));
+
+    const btn = $('#btnSave');
+    const clearing = !pending && Boolean(saved);
+    btn.disabled = !pending && !clearing;
+    btn.classList.toggle('clear', clearing);
+    btn.textContent = clearing ? 'Remove today\u2019s rating' : 'Save';
+    btn.style.setProperty('--sel', pending ? `var(--${pending})` : '');
+  }
 
   const wrap = $('#miniWeek');
   wrap.innerHTML = '';
@@ -316,10 +376,25 @@ function bind() {
   $('#todayChoices').addEventListener('click', e => {
     const b = e.target.closest('.choice');
     if (!b) return;
-    const k = todayKey();
-    setRating(k, days[k] === b.dataset.rating ? null : b.dataset.rating);
+    pending = pending === b.dataset.rating ? null : b.dataset.rating;   // tap again to deselect
+    if (navigator.vibrate) navigator.vibrate(6);
+    renderToday();
   });
-  $('#btnClearToday').addEventListener('click', () => setRating(todayKey(), null));
+
+  $('#btnSave').addEventListener('click', () => {
+    const k = todayKey();
+    if (!pending && !days[k]) return;
+    const next = pending;
+    editing = false;
+    pending = null;
+    setRating(k, next);
+  });
+
+  $('#btnChange').addEventListener('click', () => {
+    editing = true;
+    pending = days[todayKey()] || null;
+    renderToday();
+  });
 
   $('#prevMonth').addEventListener('click', () => { if (--calMonth < 0) { calMonth = 11; calYear--; } renderCalendar(); });
   $('#nextMonth').addEventListener('click', () => { if (++calMonth > 11) { calMonth = 0; calYear++; } renderCalendar(); });
@@ -385,6 +460,7 @@ function bind() {
     if (todayKey() !== lastDay) {
       lastDay = todayKey();
       const n = new Date(); calYear = n.getFullYear(); calMonth = n.getMonth(); heatYear = n.getFullYear();
+      editing = false; pending = null;
     }
     days = load();
     renderAll();
