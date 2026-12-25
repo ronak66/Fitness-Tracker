@@ -345,26 +345,6 @@ function importData(file) {
   fr.readAsText(file);
 }
 
-/* ───────── layout diagnostics ───────── */
-
-function renderDiag() {
-  const cs = getComputedStyle($('#safeProbe'));
-  const vv = window.visualViewport;
-  const mode = window.matchMedia('(display-mode: standalone)').matches ? 'standalone'
-             : navigator.standalone ? 'standalone (legacy)' : 'browser';
-  const bar = $('.tabbar').getBoundingClientRect();
-  $('#diag').textContent = [
-    `mode     ${mode}`,
-    `safe-top ${cs.paddingTop}`,
-    `safe-bot ${cs.paddingBottom}`,
-    `window   ${innerWidth} x ${innerHeight}`,
-    `screen   ${screen.width} x ${screen.height}  dpr ${devicePixelRatio}`,
-    `visual   ${vv ? Math.round(vv.width) + ' x ' + Math.round(vv.height) : 'n/a'}`,
-    `bar      top ${Math.round(bar.top)}  h ${Math.round(bar.height)}`,
-    `bar-gap  ${Math.round(innerHeight - bar.bottom)}px below bar`
-  ].join('\n');
-}
-
 /* ───────── wiring ───────── */
 
 function bind() {
@@ -419,7 +399,6 @@ function bind() {
   $('#nextYear').addEventListener('click', () => { heatYear++; renderHeat(); });
 
   $('#btnSettings').addEventListener('click', () => {
-    renderDiag();
     const n = Object.keys(days).length;
     $('#setFoot').textContent =
       `${n} day${n === 1 ? '' : 's'} stored on this device.\nData never leaves your phone — export a backup now and then.`;
