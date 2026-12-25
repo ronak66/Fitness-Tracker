@@ -1,5 +1,5 @@
 /* Offline shell cache. Bump VERSION on every deploy. */
-const VERSION = 'ft-v4';
+const VERSION = 'ft-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -23,20 +23,27 @@ self.addEventListener('activate', e => {
   );
 });
 
-/* Network-first for navigations (so updates land), cache-first for assets. */
+/* Network-first for pages, CSS and JS so updates always land;
+   cache-first for everything else. Falls back to cache when offline. */
 self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  if (req.method !== 'GET') return;
 
-  if (req.mode === 'navigate') {
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+
+  const isPage  = req.mode === 'navigate';
+  const isCode  = /\.(css|js|webmanifest)$/.test(url.pathname);
+  const cacheAs = isPage ? './index.html' : req;
+
+  if (isPage || isCode) {
     e.respondWith(
       fetch(req)
         .then(res => {
-          const copy = res.clone();
-          caches.open(VERSION).then(c => c.put('./index.html', copy));
+          if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(cacheAs, copy)); }
           return res;
         })
-        .catch(() => caches.match('./index.html').then(r => r || caches.match('./')))
+        .catch(() => caches.match(cacheAs).then(r => r || caches.match('./')))
     );
     return;
   }
